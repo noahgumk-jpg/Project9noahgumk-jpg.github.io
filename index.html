@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 3</title>
+</head>
+<body style="margin:0;background:skyblue;">
+  <canvas id="drawing" width="800" height="800"></canvas>
+  <script>
+    const canvas = document.getElementById("drawing");
+    const ctx = canvas.getContext("2d");
+    let x = 0;
+    let y = 0;
+    let heading = 0;
+
+    ctx.fillStyle = "skyblue";
+    ctx.fillRect(0, 0, 800, 800);
+    ctx.lineWidth = 1;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    function screenX(value) {
+      return 400 + value;
+    }
+
+    function screenY(value) {
+      return 400 - value;
+    }
+
+    function jumpTo(tx, ty) {
+      x = tx;
+      y = ty;
+    }
+
+    function forward(length) {
+      const radians = heading * Math.PI / 180;
+      x += Math.cos(radians) * length;
+      y += Math.sin(radians) * length;
+      ctx.lineTo(screenX(x), screenY(y));
+    }
+
+    function left(angle) {
+      heading += angle;
+    }
+
+    function right(angle) {
+      heading -= angle;
+    }
+
+    function setColor(color) {
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color;
+    }
+
+    function beginShape() {
+      ctx.beginPath();
+      ctx.moveTo(screenX(x), screenY(y));
+    }
+
+    function endShape() {
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function drawRectangle(width, height, fillColor) {
+      setColor(fillColor);
+      beginShape();
+      for (let i = 0; i < 2; i++) {
+        forward(width);
+        right(90);
+        forward(height);
+        right(90);
+      }
+      endShape();
+    }
+
+    function drawSquare(size, fillColor) {
+      setColor(fillColor);
+      beginShape();
+      for (let i = 0; i < 4; i++) {
+        forward(size);
+        right(90);
+      }
+      endShape();
+    }
+
+    function drawTriangle(size, fillColor) {
+      setColor(fillColor);
+      beginShape();
+      for (let i = 0; i < 3; i++) {
+        forward(size);
+        left(120);
+      }
+      endShape();
+    }
+
+    function drawCircle(radius, fillColor) {
+      setColor(fillColor);
+      const radians = heading * Math.PI / 180;
+      const cx = x - Math.sin(radians) * radius;
+      const cy = y + Math.cos(radians) * radius;
+      ctx.beginPath();
+      ctx.arc(screenX(cx), screenY(cy), radius, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function drawPolygon(sides, size, fillColor) {
+      setColor(fillColor);
+      beginShape();
+      const angle = 360 / sides;
+      for (let i = 0; i < sides; i++) {
+        forward(size);
+        right(angle);
+      }
+      endShape();
+    }
+
+    function drawBird(tx, ty) {
+      jumpTo(tx + 12, ty);
+      drawRectangle(2, 12, "black");
+      jumpTo(tx + 22, ty);
+      drawRectangle(2, 12, "black");
+
+      jumpTo(tx, ty + 5);
+      drawRectangle(10, 5, "red");
+      jumpTo(tx + 4.5, ty + 25);
+      drawSquare(25, "red");
+      jumpTo(tx + 2, ty + 15);
+      drawRectangle(20, 10, "red");
+
+      jumpTo(tx + 30, ty + 18);
+      drawCircle(12, "red");
+      jumpTo(tx + 37, ty + 20);
+      drawTriangle(10, "yellow");
+      jumpTo(tx + 35, ty + 25);
+      drawCircle(2, "black");
+    }
+
+    function drawTree(tx, ty) {
+      jumpTo(tx, ty);
+      drawRectangle(10, 70, "brown");
+      jumpTo(tx + 5, ty);
+      drawCircle(40, "lightgreen");
+    }
+
+    function drawSun(tx, ty) {
+      jumpTo(tx, ty - 60);
+      drawCircle(60, "yellow");
+      jumpTo(tx - 100, ty - 50);
+      drawTriangle(40, "yellow");
+      jumpTo(tx + 20, ty - 70);
+      drawTriangle(-40, "yellow");
+    }
+
+    function drawCloud(tx, ty) {
+      jumpTo(tx, ty);
+      drawRectangle(100, 70, "white");
+      jumpTo(tx - 15, ty - 50);
+      drawSquare(30, "white");
+      jumpTo(tx + 70, ty + 5);
+      drawRectangle(35, 25, "white");
+    }
+
+    function drawHouse(tx, ty, scale = 1) {
+      jumpTo(tx + 5 * scale, ty + 59 * scale);
+      drawRectangle(10 * scale, 60 * scale, "black");
+      jumpTo(tx + 25 * scale, ty + 44 * scale);
+      drawPolygon(6, 50 * scale, "black");
+
+      jumpTo(tx, ty);
+      drawSquare(100 * scale, "tan");
+      jumpTo(tx + 15 * scale, ty - 21 * scale);
+      drawSquare(15 * scale, "white");
+      jumpTo(tx + 70 * scale, ty - 21 * scale);
+      drawSquare(15 * scale, "white");
+      jumpTo(tx + 42.5 * scale, ty - 21 * scale);
+      drawSquare(15 * scale, "white");
+      jumpTo(tx + 15 * scale, ty - 51 * scale);
+      drawSquare(15 * scale, "white");
+      jumpTo(tx + 70 * scale, ty - 51 * scale);
+      drawSquare(15 * scale, "white");
+      jumpTo(tx + 42.5 * scale, ty - 51 * scale);
+      drawSquare(15 * scale, "white");
+
+      jumpTo(tx + 50 * scale, ty - 92 * scale);
+      drawCircle(7 * scale, "black");
+      jumpTo(tx + 42.5 * scale, ty - 85 * scale);
+      drawSquare(15 * scale, "black");
+
+      jumpTo(tx + 10 * scale, ty + 69 * scale);
+      drawCircle(8 * scale, "white");
+      jumpTo(tx + 10 * scale, ty + 89 * scale);
+      drawCircle(8 * scale, "white");
+      jumpTo(tx + 10 * scale, ty + 109 * scale);
+      drawCircle(8 * scale, "white");
+    }
+
+    jumpTo(-360, 0);
+    drawRectangle(710, 400, "green");
+
+    drawBird(-212, 65);
+    drawBird(35, 40);
+
+    drawTree(-200, -25);
+    drawTree(50, -50);
+    drawTree(200, -25);
+    drawTree(-300, -50);
+
+    drawSun(350, 330);
+
+    drawCloud(-100, 300);
+    drawCloud(200, 250);
+    drawCloud(0, 220);
+    drawCloud(-250, 200);
+
+    drawHouse(75, -119);
+    drawHouse(-250, -150);
+    drawHouse(-100, -170, 0.85);
+  </script>
+</body>
+</html>

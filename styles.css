@@ -1,0 +1,111 @@
+/* Noah Gumke */
+
+/* Reset browser defaults and establish consistent box sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page-level layout and readable typography */
+body {
+  min-height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #233043;
+  background-color: #f4f7fb;
+}
+
+/* Add a fixed, transparent background image behind the readable content */
+body:before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("background.svg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.12;
+  z-index: -1;
+}
+
+/* Apply consistent panels to each major resume area */
+header,
+section,
+footer {
+  margin-bottom: 24px;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+}
+
+/* Center identity and contact details in the header */
+header {
+  text-align: center;
+}
+
+/* Size and frame the profile image without distorting it */
+header img {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 12px;
+  border: 4px solid #496d96;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Create a consistent heading hierarchy and blue accent */
+h1,
+h2,
+h3 {
+  color: #244f7a;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 2.25rem;
+}
+
+/* Separate the header content with a strong horizontal rule */
+hr {
+  margin-top: 16px;
+  border: 0;
+  border-top: 2px solid #496d96;
+}
+
+/* Add consistent paragraph and list spacing */
+p {
+  margin: 8px 0;
+}
+
+ul {
+  margin: 8px 0 16px 24px;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+/* Improve link visibility and keyboard focus feedback */
+a {
+  color: #1769aa;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus {
+  color: #083d77;
+}
+
+footer {
+  text-align: center;
+  color: #4c5c70;
+}
